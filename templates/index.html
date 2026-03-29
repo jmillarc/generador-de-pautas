@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Pautas — No sé si fue tan así</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header__title">Generador de Pautas</h1>
+      <p class="header__subtitle">"No sé si fue tan así" — Claudio Michaux & Lucho Miranda</p>
+    </header>
+
+    <!-- Formulario de temas -->
+    <section class="form-section">
+      <label for="topics" class="form-label">
+        Temas o ideas para el episodio
+      </label>
+      <p class="form-hint">Escribe un tema por línea. Pueden ser ideas vagas, noticias, anécdotas, lo que sea.</p>
+      <textarea
+        id="topics"
+        class="form-textarea"
+        rows="6"
+        placeholder="Ej:&#10;La vida en pueblos chicos&#10;Redes sociales y comedia&#10;Cosas que pasan en el metro"
+      ></textarea>
+
+      <button id="generate-btn" class="btn-generate">
+        Generar Pauta
+      </button>
+    </section>
+
+    <!-- Indicador de carga -->
+    <div id="loading" class="loading hidden">
+      <div class="loading__spinner"></div>
+      <p class="loading__text">Generando pauta con IA... esto puede tardar unos segundos</p>
+    </div>
+
+    <!-- Resultado -->
+    <section id="result-section" class="result-section hidden">
+      <div class="result-header">
+        <h2 class="result-title">Pauta generada</h2>
+        <div class="result-actions">
+          <button id="copy-btn" class="btn-action">Copiar</button>
+          <button id="download-btn" class="btn-action">Descargar PDF</button>
+        </div>
+      </div>
+      <div id="result-content" class="result-content"></div>
+    </section>
+
+    <!-- Error -->
+    <div id="error-msg" class="error-msg hidden"></div>
+
+  </div>
+
+  <!-- marked.js para renderizar Markdown a HTML -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
